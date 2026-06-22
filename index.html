@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Planeta Limpio</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; background-color: #e0f7fa; margin: 0; padding: 20px; }
+        h1 { color: #2e7d32; }
+        .score-board { font-size: 24px; font-weight: bold; color: #ff8f00; margin-bottom: 20px; }
+        .game-container { display: flex; justify-content: space-around; margin-top: 30px; }
+        .bin { width: 120px; height: 150px; border: 4px dashed #333; border-radius: 10px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; font-size: 18px; color: white; }
+        #bin-organic { background-color: #8bc34a; border-color: #558b2f; }
+        #bin-plastic { background-color: #29b6f6; border-color: #0277bd; }
+        #bin-paper { background-color: #bdbdbd; border-color: #616161; }
+        .items-container { display: flex; justify-content: center; gap: 20px; margin-top: 40px; min-height: 100px; }
+        .item { width: 80px; height: 80px; background-color: white; border: 2px solid #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: grab; user-select: none; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+        .message { font-size: 22px; margin-top: 20px; font-weight: bold; height: 30px; color: #d32f2f; }
+    </style>
+</head>
+<body>
+
+    <h1>🌍 Misión Planeta Limpio 🌍</h1>
+    <div class="score-board">Puntos: <span id="score">0</span> / 30</div>
+
+    <div class="game-container">
+        <div class="bin" id="bin-organic" ondragover="allowDrop(event)" ondrop="drop(event, 'organic')">Orgánico</div>
+        <div class="bin" id="bin-plastic" ondragover="allowDrop(event)" ondrop="drop(event, 'plastic')">Plástico</div>
+        <div class="bin" id="bin-paper" ondragover="allowDrop(event)" ondrop="drop(event, 'paper')">Papel</div>
+    </div>
+
+    <div class="items-container" id="items">
+        <div class="item" draggable="true" ondragstart="drag(event)" id="item1" data-type="organic">🍎</div>
+        <div class="item" draggable="true" ondragstart="drag(event)" id="item2" data-type="plastic">🧴</div>
+        <div class="item" draggable="true" ondragstart="drag(event)" id="item3" data-type="paper">📰</div>
+    </div>
+
+    <div class="message" id="feedback">¡Arrastra la basura al contenedor correcto!</div>
+
+    <script>
+        let score = 0;
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            ev.dataTransfer.setData("type", ev.target.getAttribute("data-type"));
+        }
+
+        function drop(ev, binType) {
+            ev.preventDefault();
+            let dataId = ev.dataTransfer.getData("text");
+            let itemType = ev.dataTransfer.getData("type");
+            let feedback = document.getElementById("feedback");
+
+            if (itemType === binType) {
+                score += 10;
+                document.getElementById("score").innerText = score;
+                document.getElementById(dataId).style.display = "none";
+                feedback.style.color = "#2e7d32";
+                feedback.innerText = "¡Excelente! Has clasificado correctamente.";
+                
+                if(score === 30) {
+                    feedback.innerText = "¡Felicidades! Eres un Guardián del Planeta 🥇";
+                }
+            } else {
+                feedback.style.color = "#d32f2f";
+                feedback.innerText = "¡Ups! Ese no es su contenedor. Intenta de nuevo.";
+            }
+        }
+    </script>
+</body>
+</html>
